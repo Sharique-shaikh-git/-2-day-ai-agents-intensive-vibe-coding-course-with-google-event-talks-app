@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Hub</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for premium icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database animate-pulse"></i>
+                </div>
+                <div>
+                    <h1>BigQuery Release Notes</h1>
+                    <p class="subtitle">Stay updated with Google Cloud BigQuery developments</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="refresh-btn" class="btn btn-primary">
+                    <i id="refresh-icon" class="fa-solid fa-arrows-rotate"></i>
+                    <span>Refresh Feed</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Layout -->
+        <main class="app-content">
+            <!-- Left Pane: Release Notes Feed -->
+            <section class="feed-section">
+                <div class="feed-header">
+                    <h2>Latest Updates</h2>
+                    <span id="update-count" class="badge">0 Updates</span>
+                </div>
+                <div id="loading-container" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Fetching latest updates from BigQuery feed...</p>
+                </div>
+                <div id="error-container" class="error-state hidden">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <p id="error-message">Failed to retrieve release notes.</p>
+                    <button id="retry-btn" class="btn btn-secondary">Try Again</button>
+                </div>
+                <div id="feed-list" class="feed-list">
+                    <!-- Release note cards will be generated dynamically -->
+                </div>
+            </section>
+
+            <!-- Right Pane: Inspector / Tweet Panel -->
+            <section class="inspector-section">
+                <!-- Initial State (Nothing Selected) -->
+                <div id="inspector-placeholder" class="inspector-placeholder">
+                    <div class="placeholder-icon">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </div>
+                    <h3>Select a Release Note</h3>
+                    <p>Click on any update card on the left to read full details and draft a tweet.</p>
+                </div>
+
+                <!-- Active Selection State -->
+                <div id="inspector-content" class="inspector-content hidden">
+                    <div class="inspector-card">
+                        <div class="inspector-card-header">
+                            <span id="detail-date" class="detail-date">Jun 16, 2026</span>
+                            <a id="detail-link" href="#" target="_blank" class="external-link" title="Open Official Release Note">
+                                <i class="fa-solid fa-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h2 id="detail-title" class="detail-title">Release Note Title</h2>
+                        
+                        <div class="content-divider"></div>
+                        
+                        <div id="detail-html-content" class="detail-html-content">
+                            <!-- Raw Release HTML content renders here -->
+                        </div>
+
+                        <!-- Tweeting Section -->
+                        <div class="tweet-composer-box">
+                            <div class="composer-header">
+                                <div class="composer-title">
+                                    <i class="fa-brands fa-x-twitter"></i>
+                                    <span>Draft a Tweet</span>
+                                </div>
+                                <span id="char-counter" class="char-counter">0/280</span>
+                            </div>
+                            <textarea id="tweet-textarea" rows="4" placeholder="Edit your tweet snippet..."></textarea>
+                            
+                            <div class="composer-actions">
+                                <button id="tweet-btn" class="btn btn-tweet">
+                                    <i class="fa-brands fa-x-twitter"></i>
+                                    <span>Share on X</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>BigQuery Release Notes Hub &bull; Made with Flask, HTML5, CSS & JS</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
